@@ -1,0 +1,206 @@
+/* ==========================================================================
+   Smarsto — Cashier & Operational Panel (POS, Kitchen, Stock, Shifts, Reports)
+   ========================================================================== */
+
+.cashier-body {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    background-color: var(--page-bg);
+    color: var(--ink);
+    min-height: 100vh;
+}
+
+.cashier-shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+.cashier-sidebar {
+    width: 252px;
+    flex-shrink: 0;
+    background-color: var(--surface);
+    border-right: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+.cashier-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    overflow-y: auto;
+}
+
+.cashier-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.6rem 0.9rem;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.cashier-nav-link:hover {
+    background-color: var(--brand-soft);
+    color: var(--brand-dark);
+}
+
+.cashier-nav-link.active {
+    background-color: var(--brand);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+}
+
+.cashier-main-wrap {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.cashier-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 1.5rem;
+    background-color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+}
+
+.cashier-content {
+    flex: 1;
+    padding: 1.4rem 1.5rem 2.5rem;
+}
+
+.cashier-card {
+    background-color: var(--surface);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.stat-card {
+    background-color: var(--surface);
+    border-radius: var(--radius-md);
+    padding: 1.15rem;
+    box-shadow: var(--shadow-sm);
+    height: 100%;
+}
+
+.stat-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+.btn-brand {
+    background-color: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+}
+
+.btn-brand:hover,
+.btn-brand:focus {
+    background-color: var(--brand-hover);
+    border-color: var(--brand-hover);
+    color: #fff;
+}
+
+/* ---------- POS Terminal ---------- */
+
+.pos-menu-card {
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-md);
+    background-color: var(--surface);
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    text-align: left;
+    padding: 0;
+    width: 100%;
+}
+
+.pos-menu-card:hover:not(:disabled) {
+    border-color: var(--brand);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.pos-menu-card:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.pos-menu-thumb {
+    height: 105px;
+    background-color: #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+    font-size: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.pos-menu-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.pos-cart-panel {
+    position: sticky;
+    top: 76px;
+}
+
+/* ---------- Kitchen Display System ---------- */
+
+.kds-card {
+    background-color: var(--surface);
+    border-radius: var(--radius-md);
+    padding: 1.15rem;
+    box-shadow: var(--shadow-sm);
+    border-top: 4px solid var(--brand);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.kds-card.status-waiting-pay {
+    border-top-color: #f59e0b;
+}
+
+.kds-card.status-cooking {
+    border-top-color: #3b82f6;
+}
+
+.kds-card.status-ready {
+    border-top-color: #10b981;
+    background-color: #f0fdf4;
+}
+
+.kds-queue-badge {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--brand-dark);
+    line-height: 1;
+}
+
+@media (max-width: 991.98px) {
+    .cashier-content {
+        padding: 1rem;
+    }
+}

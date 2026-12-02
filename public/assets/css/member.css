@@ -1,0 +1,513 @@
+/* ==========================================================================
+   Smarsto — Member pages (Cart, Checkout, Active Orders, History, Receipt)
+   ========================================================================== */
+
+.page-heading {
+    font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.page-icon-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background-color: var(--brand-soft);
+    color: var(--brand-dark);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.status-pill-soft {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    background-color: var(--surface);
+    font-size: 0.78rem;
+    font-weight: 600;
+    box-shadow: var(--shadow-sm);
+}
+
+.status-pill-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--brand);
+}
+
+.member-card {
+    background-color: var(--surface);
+    border-radius: var(--radius-lg);
+    padding: 1.4rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.member-info-box {
+    background-color: #eef1f9;
+    border-radius: var(--radius-lg);
+    padding: 1.25rem 1.4rem;
+}
+
+.info-circle-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: var(--surface);
+    color: var(--brand-dark);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-brand {
+    background-color: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+}
+
+.btn-brand:hover,
+.btn-brand:focus {
+    background-color: var(--brand-hover);
+    border-color: var(--brand-hover);
+    color: #fff;
+}
+
+.btn-soft {
+    background-color: #eef1f9;
+    border: 0;
+    color: var(--ink-soft);
+}
+
+.btn-soft:hover {
+    background-color: var(--brand-soft);
+    color: var(--brand-dark);
+}
+
+.badge-soft-green {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    background-color: var(--brand-soft);
+    color: var(--brand-dark);
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.badge-soft-blue {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background-color: #e0f2fe;
+    color: #0369a1;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+.badge-soft-warning {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background-color: #fef3c7;
+    color: #92400e;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+/* ---------- Cart Item ---------- */
+
+.cart-item-card {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    background-color: #f8f9fd;
+    border: 1px solid var(--border);
+}
+
+.cart-item-thumb {
+    position: relative;
+    width: 92px;
+    height: 92px;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #e2e8f0;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+    font-size: 2rem;
+}
+
+.cart-item-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cart-item-note-input {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.76rem;
+    background-color: #fff;
+}
+
+.qty-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: #fff;
+    padding: 0.2rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+}
+
+.qty-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.qty-btn-minus {
+    background-color: #eef1f9;
+    color: var(--ink);
+}
+
+.qty-btn-plus {
+    background-color: var(--brand);
+    color: #fff;
+}
+
+/* ---------- Pickup & Payment Sidebar ---------- */
+
+.sticky-summary {
+    position: sticky;
+    top: 84px;
+}
+
+.member-identity-box {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.8rem;
+    border-radius: var(--radius-md);
+    background-color: #f5f7fd;
+}
+
+.member-identity-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--brand-dark);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.radio-card {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: var(--radius-md);
+    border: 1.5px solid var(--border);
+    background-color: #f8f9fd;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.radio-card:has(input:checked) {
+    border-color: var(--brand-dark);
+    background-color: var(--brand-soft);
+}
+
+.radio-card input[type="radio"] {
+    accent-color: var(--brand-dark);
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.radio-card-body {
+    flex: 1;
+}
+
+.total-summary-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.9rem 1rem;
+    border-radius: var(--radius-md);
+    background-color: #f5f7fd;
+}
+
+/* ---------- QRIS Modal ---------- */
+
+.qris-amount-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.9rem 1rem;
+    border-radius: var(--radius-md);
+    background-color: var(--brand-soft);
+}
+
+.qris-timer-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 8px;
+    background-color: #fee2e2;
+    color: #b91c1c;
+    font-size: 0.82rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.qris-frame {
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background-color: #fff;
+}
+
+.qris-code-box {
+    display: inline-flex;
+    padding: 0.9rem;
+    border-radius: 12px;
+    border: 2px dashed #cbd5e1;
+}
+
+.qris-guide {
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-md);
+    background-color: #f8f9fd;
+}
+
+/* ---------- Active Orders & Tracker ---------- */
+
+.segmented-toggle {
+    display: inline-flex;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border-radius: 999px;
+    background-color: #eceff9;
+}
+
+.segmented-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+}
+
+.segmented-btn.active {
+    background-color: var(--brand-dark);
+    color: #fff;
+}
+
+.segmented-count {
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: 50%;
+    background-color: #f59e0b;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.callout-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(90deg, #e7f7ef 0%, #eef2ff 100%);
+}
+
+.callout-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background-color: var(--brand-dark);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.pickup-highlight-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 1rem;
+    border-radius: var(--radius-md);
+    background-color: #f4f6fc;
+}
+
+.pickup-timer-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background-color: #f59e0b;
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pickup-location-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.75rem;
+    border-radius: 10px;
+    background-color: #fff;
+}
+
+.tracker-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.tracker-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    padding: 0.8rem 1rem;
+    border-radius: var(--radius-md);
+    border: 1px solid transparent;
+}
+
+.tracker-step.is-active {
+    background-color: var(--brand-soft);
+    border-color: #a7f3d0;
+}
+
+.tracker-dot {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #e2e8f0;
+    color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.tracker-step.is-done .tracker-dot,
+.tracker-step.is-active .tracker-dot {
+    background-color: var(--brand-dark);
+    color: #fff;
+}
+
+.tracker-content {
+    flex: 1;
+}
+
+.queue-ticket-box {
+    padding: 1.5rem 1.25rem;
+    border-radius: var(--radius-md);
+    background-color: #f5f7fd;
+}
+
+.queue-ticket-number {
+    font-size: 2.75rem;
+    font-weight: 800;
+    color: var(--brand-dark);
+    line-height: 1.15;
+    margin: 0.2rem 0 0.5rem;
+}
+
+.completed-order-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    background-color: #f7f8fd;
+    margin-bottom: 0.75rem;
+}
+
+.completed-check-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--brand-soft);
+    color: var(--brand-dark);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+/* ---------- History ---------- */
+
+.history-thumb {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #eef1f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.history-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@media print {
+    .app-navbar,
+    .app-footer {
+        display: none !important;
+    }
+
+    .app-body {
+        background: #fff !important;
+    }
+}

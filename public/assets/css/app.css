@@ -1,0 +1,274 @@
+/* ==========================================================================
+   Smarsto — Global styles (Fresh Canteen Minimal)
+   ========================================================================== */
+
+:root {
+    --brand: #10b981;
+    --brand-hover: #0ea371;
+    --brand-dark: #0b6b47;
+    --brand-text: #0f7a55;
+    --brand-soft: #e7f7ef;
+    --ink: #0f172a;
+    --ink-soft: #334155;
+    --muted: #64748b;
+    --surface: #ffffff;
+    --page-bg: #f6f7fc;
+    --panel-bg: #f0f1f9;
+    --border: #e7e9f3;
+    --danger: #dc2626;
+    --warning: #c2410c;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 2px 8px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.app-body {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    background-color: var(--page-bg);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.app-main {
+    flex: 1;
+    padding-bottom: 3rem;
+}
+
+a {
+    text-decoration: none;
+}
+
+.text-brand {
+    color: var(--brand-text);
+}
+
+.min-w-0 {
+    min-width: 0;
+}
+
+/* ---------- Brand ---------- */
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: inherit;
+}
+
+.brand-logo {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+.brand-name {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--brand-dark);
+}
+
+.brand-tagline {
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--muted);
+}
+
+/* ---------- Navbar ---------- */
+
+.app-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    background-color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+}
+
+.app-navbar > nav {
+    min-height: 64px;
+}
+
+.nav-menu {
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    gap: 0.5rem;
+}
+
+.nav-menu-link {
+    display: inline-block;
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-menu-link:hover {
+    color: var(--brand-dark);
+    background-color: var(--brand-soft);
+}
+
+.nav-menu-link.active {
+    color: var(--brand-dark);
+    font-weight: 700;
+    background-color: var(--brand-soft);
+}
+
+.nav-menu-mobile {
+    justify-content: center;
+    padding-bottom: 0.6rem;
+    overflow-x: auto;
+}
+
+.nav-menu-mobile .nav-menu-link {
+    font-size: 0.82rem;
+    padding: 0.35rem 0.8rem;
+    white-space: nowrap;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.btn-cart {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.5rem 0.65rem 0.5rem 1rem;
+    border-radius: 999px;
+    background-color: var(--brand);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.28);
+    transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.btn-cart:hover {
+    background-color: var(--brand-hover);
+    color: #fff;
+}
+
+.btn-cart.is-bumped {
+    transform: scale(1.06);
+}
+
+.cart-count {
+    min-width: 22px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background-color: #92400e;
+    color: #fde68a;
+    font-size: 0.72rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-login {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background-color: var(--surface);
+    color: var(--brand-dark);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.btn-login:hover {
+    border-color: var(--brand);
+    color: var(--brand-dark);
+}
+
+.user-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.25rem 0.85rem 0.25rem 0.25rem;
+    border-radius: 999px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+}
+
+.user-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: var(--brand-dark);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.user-info {
+    flex-direction: column;
+    line-height: 1.15;
+}
+
+.user-name {
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.user-meta {
+    font-size: 0.68rem;
+    color: var(--muted);
+}
+
+/* ---------- Footer ---------- */
+
+.app-footer {
+    background-color: #eef0f7;
+    padding: 1.75rem 0;
+    margin-top: auto;
+}
+
+.footer-brand-name {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.footer-copyright {
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-align: center;
+}
+
+/* ---------- Toast ---------- */
+
+.app-toast {
+    background-color: var(--ink);
+    color: #fff;
+    border-radius: var(--radius-md);
+}
+
+.app-toast .toast-body {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.88rem;
+}
+
+.app-toast .bi-check-circle-fill {
+    color: var(--brand);
+}
