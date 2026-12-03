@@ -4,7 +4,7 @@
 @section('page_title', 'Laporan & Rekapitulasi Penjualan')
 
 @section('content')
-    <div class="cashier-card mb-4">
+    <div class="cashier-card mb-4 d-print-none">
         <form action="{{ route('reports.sales') }}" method="GET" class="row g-2 align-items-end">
             <div class="col-md-3">
                 <label for="start_date" class="form-label small fw-semibold mb-1">Tanggal Mulai</label>
@@ -16,8 +16,11 @@
             </div>
             <div class="col-md-6 d-flex flex-wrap gap-2">
                 <button type="submit" class="btn btn-brand btn-sm rounded-pill px-4">Tampilkan Laporan</button>
-                <a href="{{ route('reports.sales.export', ['start_date' => $startDate, 'end_date' => $endDate]) }}" class="btn btn-outline-success btn-sm rounded-pill px-3">
-                    <i class="bi bi-file-earmark-spreadsheet"></i> Ekspor CSV / Excel
+                <a href="{{ route('reports.sales.export', ['start_date' => $startDate, 'end_date' => $endDate]) }}" class="btn btn-outline-danger btn-sm rounded-pill px-3">
+                    <i class="bi bi-file-earmark-pdf"></i> Ekspor PDF
+                </a>
+                <a href="{{ route('reports.sales.export', ['start_date' => $startDate, 'end_date' => $endDate, 'preview' => 1]) }}" target="_blank" rel="noopener" class="btn btn-outline-dark btn-sm rounded-pill px-3">
+                    <i class="bi bi-printer"></i> Cetak Laporan
                 </a>
             </div>
         </form>

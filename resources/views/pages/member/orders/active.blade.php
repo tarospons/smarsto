@@ -56,9 +56,14 @@
                         </div>
                         <div class="text-end">
                             <div class="fw-bold mb-1">{{ $order->formatted_total }}</div>
-                            <a href="{{ route('orders.show', $order) }}" class="btn btn-outline-success btn-sm rounded-pill px-3">
-                                <i class="bi bi-receipt"></i> Nota Digital
-                            </a>
+                            <div class="d-flex gap-1 justify-content-end">
+                                <a href="{{ route('orders.show', $order) }}" class="btn btn-outline-success btn-sm rounded-pill px-3">
+                                    <i class="bi bi-receipt"></i> Nota Digital
+                                </a>
+                                <a href="{{ route('orders.pdf', $order) }}" class="btn btn-outline-danger btn-sm rounded-pill px-3">
+                                    <i class="bi bi-file-earmark-pdf"></i> PDF
+                                </a>
+                            </div>
                         </div>
                     </div>
                 @empty
@@ -244,12 +249,15 @@
                                 </div>
                             </div>
 
-                            <div class="d-flex gap-2">
+                            <div class="d-flex flex-wrap gap-2">
                                 <button type="button" class="btn btn-soft flex-grow-1 btn-sm fw-semibold py-2 rounded-3" data-refresh-status>
                                     <i class="bi bi-arrow-clockwise"></i> Perbarui Status
                                 </button>
                                 <a href="{{ route('orders.show', $selectedOrder) }}" class="btn btn-soft flex-grow-1 btn-sm fw-semibold py-2 rounded-3">
                                     <i class="bi bi-receipt"></i> Nota Digital
+                                </a>
+                                <a href="{{ route('orders.pdf', $selectedOrder) }}" class="btn btn-outline-danger btn-sm fw-semibold py-2 px-3 rounded-3">
+                                    <i class="bi bi-file-earmark-pdf"></i> PDF
                                 </a>
                             </div>
                         </section>

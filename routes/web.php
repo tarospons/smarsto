@@ -46,6 +46,7 @@ Route::middleware(['auth', 'role:MEMBER'])->group(function (): void {
     Route::get('/orders/active', [OrderController::class, 'active'])->name('orders.active');
     Route::get('/orders/history', [OrderController::class, 'history'])->name('orders.history');
     Route::get('/orders/{order}/status', [OrderController::class, 'statusJson'])->name('orders.status');
+    Route::get('/orders/{order}/pdf', [OrderController::class, 'receiptPdf'])->name('orders.pdf');
     Route::get('/orders/{order}', [OrderController::class, 'show'])->name('orders.show');
 });
 
@@ -78,5 +79,5 @@ Route::middleware(['auth', 'role:KASIR'])->group(function (): void {
 
     Route::get('/sales', [SalesController::class, 'index'])->name('sales.index');
     Route::get('/reports/sales', [ReportController::class, 'sales'])->name('reports.sales');
-    Route::get('/reports/sales/export', [ReportController::class, 'exportCsv'])->name('reports.sales.export');
+    Route::get('/reports/sales/export', [ReportController::class, 'exportPdf'])->name('reports.sales.export');
 });

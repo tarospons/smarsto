@@ -114,9 +114,12 @@
 
                             <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pt-3 mt-3 border-top">
                                 <span class="small text-muted">Kode Ambil: <strong class="text-dark">#{{ $order->queue_number }}</strong></span>
-                                <div class="d-flex gap-2">
+                                <div class="d-flex flex-wrap gap-2">
                                     <a href="{{ route('orders.show', $order) }}" class="btn btn-soft btn-sm rounded-3 px-3">
                                         <i class="bi bi-receipt"></i> Lihat Struk Digital
+                                    </a>
+                                    <a href="{{ route('orders.pdf', $order) }}" class="btn btn-outline-danger btn-sm rounded-3 px-3">
+                                        <i class="bi bi-file-earmark-pdf"></i> Struk PDF
                                     </a>
                                     @unless ($isCancelled)
                                         <button

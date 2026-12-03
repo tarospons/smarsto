@@ -5,8 +5,10 @@ namespace App\Http\Controllers\Member;
 use App\Http\Controllers\Controller;
 use App\Models\Order;
 use App\Models\OrderItem;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
@@ -151,17 +153,46 @@ class OrderController extends Controller
      */
     public function show(Request $request, Order $order): View
     {
+        $order = $this->resolveAuthorizedOrder($request, $order);
+
+        return view('pages.member.orders.show', [
+            'order' => $order,
+        ]);
+    }
+
+    /**
+     * Download or stream the customer receipt as a PDF file.
+     */
+    public function receiptPdf(Request $request, Order $order): Response
+    {
+        $order = $this->resolveAuthorizedOrder($request, $order);
+
+        $pdf = Pdf::loadView('pages.member.orders.pdf', [
+            'order' => $order,
+            'logoDataUri' => $this->logoDataUri(),
+        ])->setPaper('a5', 'portrait');
+
+        $filename = "struk-smarsto-{$order->order_number}.pdf";
+
+        if ($request->boolean('preview')) {
+            return $pdf->stream($filename);
+        }
+
+        return $pdf->download($filename);
+    }
+
+    /**
+     * Authorize Member ownership of an order and eager-load receipt relations.
+     */
+    private function resolveAuthorizedOrder(Request $request, Order $order): Order
+    {
         $member = $request->user()->member;
 
         if ($member === null || $order->member_id !== $member->id) {
             abort(403, 'Anda tidak memiliki akses ke pesanan ini.');
         }
 
-        $order->load(['items.menu', 'payment', 'member', 'cashier']);
-
-        return view('pages.member.orders.show', [
-            'order' => $order,
-        ]);
+        return $order->load(['items.menu', 'payment', 'member', 'cashier']);
     }
 
     /**

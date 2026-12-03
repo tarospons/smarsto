@@ -6,13 +6,18 @@
     <div class="container-xxl pb-4">
         <div class="row justify-content-center">
             <div class="col-md-8 col-lg-6">
-                <div class="d-flex justify-content-between align-items-center mb-3 d-print-none">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 d-print-none">
                     <a href="{{ route('orders.history') }}" class="btn btn-soft btn-sm rounded-pill px-3">
                         <i class="bi bi-arrow-left"></i> Kembali ke Riwayat
                     </a>
-                    <button type="button" class="btn btn-brand btn-sm rounded-pill px-3" onclick="window.print()">
-                        <i class="bi bi-printer"></i> Cetak E-Struk
-                    </button>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="{{ route('orders.pdf', ['order' => $order, 'preview' => 1]) }}" target="_blank" rel="noopener" class="btn btn-outline-dark btn-sm rounded-pill px-3">
+                            <i class="bi bi-printer"></i> Cetak Struk PDF
+                        </a>
+                        <a href="{{ route('orders.pdf', $order) }}" class="btn btn-brand btn-sm rounded-pill px-3">
+                            <i class="bi bi-file-earmark-pdf"></i> Unduh Struk PDF
+                        </a>
+                    </div>
                 </div>
 
                 <article class="member-card receipt-card">
